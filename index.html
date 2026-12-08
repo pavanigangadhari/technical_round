@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Interview Portal</title>
+    <!-- MediaPipe FaceMesh Dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js" crossorigin="anonymous"></script>
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body oncontextmenu="return false;">
+
+<header>
+    <h1>AI Interview</h1>
+</header>
+
+<!-- Access Denied Screen -->
+<div id="accessDeniedScreen" class="centered-container">
+    <div class="welcome-card">
+        <h2 style="color: #e74c3c;" id="accessDeniedTitle">Access Denied</h2>
+        <p id="accessDeniedText" style="font-weight:600; font-size: 18px;">Your interview session has ended.</p>
+    </div>
+</div>
+
+<!-- Welcome Screen -->
+<div id="welcomeScreen" class="centered-container">
+    <div class="welcome-card">
+        <h2>Welcome to AI Interview</h2>
+        <p id="welcomeDescription">
+            Hello <strong style="color: #2980b9;" id="candidateDisplayName">Candidate</strong>,<br><br>
+            Click below to set up your camera and initiate voice interview proctoring.
+        </p>
+        <button class="btn-action" id="startInterviewBtn" onclick="goToCaptureScreen()">Start Interview</button>
+    </div>
+</div>
+
+<!-- Capture Photo Screen -->
+<div id="captureScreen" class="centered-container">
+    <div class="preview-wrapper">
+        <video id="setupWebcam" autoplay muted playsinline></video>
+    </div>
+    <p id="photoErrorMsg" style="color: #e74c3c; font-weight: bold; display: none;">Lighting too poor or invalid photo!</p>
+    <button class="btn-action" id="captureAndStartBtn" onclick="captureAndStart()">Capture Photo & Start Interview</button>
+</div>
+
+<!-- Interview Screen -->
+<div id="interviewScreen">
+    <div class="fullscreen-container">
+        <div id="warningBanner" class="warning-banner"></div>
+
+        <div class="video-wrapper">
+            <video id="webcam" autoplay muted playsinline></video>
+            <div class="photo-label">Live Camera</div>
+        </div>
+
+        <div class="pip-overlay-panel">
+            <div class="photo-wrapper">
+                <img id="candidateCapturedPhoto" class="reg-photo" src="" alt="Captured Photo">
+                <div class="photo-label">Captured Photo</div>
+            </div>
+            <div class="timer-badge" id="questionTimer">Time: 02:00</div>
+            <div class="warning-badge" id="warningCounterBadge">Warnings: 0 / 3</div>
+            <div class="candidate-name-badge" id="badgeCandidateName">Candidate</div>
+            <button class="btn-stop" onclick="stopInterviewEarly()">Submit </button>
+        </div>
+    </div>
+</div>
+
+<!-- Completion Modal -->
+<div id="completionModal" class="completion-modal">
+    <div class="completion-card">
+        <div class="completion-icon">🎉</div>
+        <h2>Interview Completed!</h2>
+        <p>Thank you for completing your AI Interview. Your responses have been recorded.</p>
+    </div>
+</div>
+
+<canvas id="photoCanvas" style="display:none;"></canvas>
+
+<!-- External JavaScript -->
+<script src="script.js"></script>
+</body>
+</html>
